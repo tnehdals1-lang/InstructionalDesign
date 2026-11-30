@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>학습자 사전 역량 진단</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#dbe2ea;--bg:#f4f7fb;--blue:#2457a7;--blue2:#eaf1fc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic","맑은 고딕",sans-serif;line-height:1.65}
+header{background:linear-gradient(135deg,#173d78,#2d65b5);color:white;padding:34px 18px 28px}
+.hero{max-width:980px;margin:auto}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}
+header p{margin:0;color:#e6efff}
+main{max-width:980px;margin:22px auto;padding:0 14px 50px}
+.notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.notice p{margin:4px 0}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 2px 8px #17203308}
+h2{font-size:21px;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:22px 0 8px}
+.desc{color:var(--muted);font-size:14px;margin:0 0 12px}
+.field{margin:13px 0 18px}
+.field>label,.question-title{display:block;font-weight:650;margin-bottom:8px}
+.options{display:flex;flex-wrap:wrap;gap:8px 16px}
+.option{display:inline-flex;align-items:flex-start;gap:7px;font-weight:400;max-width:100%;padding:3px 0}
+input[type=radio],input[type=checkbox]{accent-color:var(--blue);margin-top:5px;flex:none}
+input[type=text],select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f2f5f9;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;margin:8px 0}
+.scale{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px}
+.scale th,.scale td{border:1px solid var(--line);padding:8px;text-align:center}
+.scale th:first-child,.scale td:first-child{text-align:left;width:58%}
+.scale th{background:#f2f6fc}
+.scale td label{display:block}
+.scale input{margin:0}
+.progress-wrap{position:sticky;top:0;z-index:3;background:#ffffffed;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 14px;backdrop-filter:blur(8px)}
+.progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+progress{width:100%;height:8px;accent-color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:12px 17px;font:inherit;font-weight:650;cursor:pointer}
+.primary{background:var(--blue);color:white}
+.secondary{background:var(--blue2);color:#173d78}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8bb7ff;outline-offset:2px}
+.small{font-size:12px;color:var(--muted)}
+.result{display:none;margin-top:16px;background:#eff6ff;border:1px solid #bfd5f7;padding:14px;border-radius:10px}
+footer{max-width:980px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:12px}
+@media(max-width:600px){.card{padding:16px}.scale{font-size:12px}.scale th,.scale td{padding:6px 3px}.scale th:first-child,.scale td:first-child{width:48%}}
+@media print{body{background:white}.progress-wrap,.actions,footer{display:none!important}.card{box-shadow:none;break-inside:avoid;border:0;padding:8px 0}header{background:white;color:#172033;padding:10px 0}header p{color:#333}main{margin:0;max-width:none}.notice{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<h1>학습자 사전 역량 진단지</h1>
+<p>Python 프로그래밍 및 생성형 AI 활용 자기주도학습</p>
+</div></header>
+<main>
+<div class="notice">
+<p><strong>진단 안내</strong></p>
+<p>본 진단지는 Python 사전 지식 및 코딩 역량, 생성형 AI 활용 경험과 역량, 자기주도학습 수준 및 학습 요구를 파악하기 위한 자료입니다.</p>
+<p>자기보고식 문항은 현재 자신이 인식하는 수준에 따라 응답하고, 수행 문항은 다른 사람이나 생성형 AI의 도움 없이 직접 해결해 주세요.</p>
+<p>진단 결과는 성적 산출이 아니라 학습자 수준에 적합한 교수·학습 지원을 제공하기 위한 목적으로 활용됩니다.</p>
+<p class="small">이 페이지는 응답을 서버로 전송하거나 사이트에 저장하지 않습니다. 응답 파일을 내려받을 때에만 사용자의 기기에 파일이 생성됩니다.</p>
+</div>
+<div class="progress-wrap"><div class="progress-top"><span>응답 진행률</span><span id="progressText">0개 응답</span></div><progress id="progress" value="0" max="100"></progress></div>
+<form id="diagnostic" autocomplete="off">
+<section class="card">
+<h2>Ⅰ. 기본 정보</h2>
+<div class="field"><label for="major">학과 및 전공</label><input id="major" name="학과 및 전공" type="text"></div>
+<div class="field"><label for="grade">학년</label><input id="grade" name="학년" type="text" placeholder="예: 1학년"></div>
+<div class="field"><span class="question-title">Python 프로그래밍 수강 경험</span><div class="options"><label class="option"><input type="radio" name="Python 프로그래밍 수강 경험" value="있음"> 있음</label><label class="option"><input type="radio" name="Python 프로그래밍 수강 경험" value="없음"> 없음</label></div></div>
+<div class="field"><span class="question-title">생성형 AI 활용 경험</span><div class="options"><label class="option"><input type="radio" name="생성형 AI 활용 경험" value="있음"> 있음</label><label class="option"><input type="radio" name="생성형 AI 활용 경험" value="없음"> 없음</label></div></div>
+</section>
+
+<section class="card">
+<h2>Ⅱ. Python 프로그래밍 사전 지식 및 코딩 역량 진단</h2>
+<h3>1. Python 프로그래밍 학습 경험</h3>
+<div class="field"><span class="question-title">① Python 프로그래밍 학습 경험은 어느 정도입니까?</span><div class="options" data-type="radio" data-name="Python 프로그래밍 학습 경험">
+<label class="option"><input type="radio" name="Python 프로그래밍 학습 경험" value="학습 경험이 없음"> ① 학습 경험이 없음</label>
+<label class="option"><input type="radio" name="Python 프로그래밍 학습 경험" value="기초 문법을 접해 본 적이 있음"> ② 기초 문법을 접해 본 적이 있음</label>
+<label class="option"><input type="radio" name="Python 프로그래밍 학습 경험" value="변수, 자료형, 연산자 등을 활용할 수 있음"> ③ 변수, 자료형, 연산자 등을 활용할 수 있음</label>
+<label class="option"><input type="radio" name="Python 프로그래밍 학습 경험" value="조건문과 반복문을 활용하여 문제를 해결할 수 있음"> ④ 조건문과 반복문을 활용하여 문제를 해결할 수 있음</label>
+<label class="option"><input type="radio" name="Python 프로그래밍 학습 경험" value="여러 문법을 조합하여 프로그램을 구현할 수 있음"> ⑤ 여러 문법을 조합하여 프로그램을 구현할 수 있음</label>
+</div></div>
+<div class="field"><span class="question-title">② Python 이외에 학습하거나 사용해 본 프로그래밍 언어가 있습니까? (복수 선택 가능)</span>
+<div class="options">
+<label class="option"><input type="checkbox" name="경험한 다른 프로그래밍 언어" value="없음"> 없음</label>
+<label class="option"><input type="checkbox" name="경험한 다른 프로그래밍 언어" value="C/C++"> C/C++</label>
+<label class="option"><input type="checkbox" name="경험한 다른 프로그래밍 언어" value="Java"> Java</label>
+<label class="option"><input type="checkbox" name="경험한 다른 프로그래밍 언어" value="JavaScript"> JavaScript</label>
+</div><input type="text" name="경험한 다른 프로그래밍 언어 기타" placeholder="기타 언어가 있다면 입력"></div>
+<h3>2. Python 기초 문법 이해도</h3>
+<p class="desc">각 항목에 대한 자신의 이해 수준을 표시하시오. (1점: 전혀 모름 ~ 5점: 매우 잘 알고 있음)</p>
+<div id="pythonScale"></div>
+<h3>3. 코딩을 위한 인지 역량 진단</h3>
+<p class="desc">코드를 작성하기 전에 문제를 이해하고 해결 절차를 구상하는 능력을 확인합니다.</p>
+<div class="field"><label>① 문제 분석 및 분해</label><p>문제: 학생의 점수를 입력받아 60점 이상이면 '합격', 60점 미만이면 '불합격'을 출력하는 프로그램을 작성하려고 한다. 필요한 작업을 순서대로 작성하시오.</p>
+<textarea name="인지-문제 분석 및 분해" placeholder="1.&#10;2.&#10;3.&#10;4."></textarea></div>
+<div class="field"><label>② 논리적 사고 및 조건 판단</label><p>조건: 어떤 수가 10보다 크고 20보다 작거나 같은 경우 'A'를 출력한다. 그 외의 경우에는 'B'를 출력한다. 입력값에 해당하는 출력 결과를 작성하시오.</p>
+<table class="scale"><thead><tr><th>입력값</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th></tr></thead><tbody><tr><th>출력 결과</th><td><input aria-label="입력값 5의 출력" name="조건 판단-5" type="text"></td><td><input aria-label="입력값 10의 출력" name="조건 판단-10" type="text"></td><td><input aria-label="입력값 15의 출력" name="조건 판단-15" type="text"></td><td><input aria-label="입력값 20의 출력" name="조건 판단-20" type="text"></td><td><input aria-label="입력값 25의 출력" name="조건 판단-25" type="text"></td></tr></tbody></table></div>
+<div class="field"><label>③ 알고리즘 설계 및 절차적 사고</label><p>1부터 10까지의 숫자를 모두 더하는 프로그램을 작성하려고 한다. 다음 질문에 답하시오.</p>
+<label class="desc">시작할 때 합계를 저장할 변수의 초기값</label><input name="알고리즘-초기값" type="text">
+<label class="desc">반복해야 하는 숫자의 범위</label><input name="알고리즘-반복 범위" type="text">
+<label class="desc">반복할 때마다 수행해야 하는 연산</label><input name="알고리즘-반복 연산" type="text">
+<label class="desc">반복이 끝난 후 수행해야 하는 작업</label><input name="알고리즘-반복 후 작업" type="text"></div>
+<div class="field"><label>④ 코드 실행 과정 추론</label><p>다음 코드를 읽고 실행 결과를 작성하시오.</p><pre class="code">a = 2
+b = 5
+
+a = a + b
+b = a - b
+
+print(a)
+print(b)</pre>
+<div class="options"><label class="option">a의 최종 값 <input name="코드 추론-a" type="text" style="max-width:100px"></label><label class="option">b의 최종 값 <input name="코드 추론-b" type="text" style="max-width:100px"></label></div></div>
+<div class="field"><label>⑤ 오류 분석 및 문제 해결</label><p>다음 코드는 1부터 5까지의 숫자를 출력하려는 코드이다. 실행 결과를 확인하고 수정 방법을 작성하시오.</p><pre class="code">for i in range(1, 5):
+    print(i)</pre>
+<label class="desc">현재 코드의 실행 결과</label><textarea name="오류 분석-현재 실행 결과"></textarea>
+<label class="desc">1부터 5까지 출력하기 위해 수정해야 할 부분</label><input name="오류 분석-수정할 부분" type="text">
+<label class="desc">수정한 코드</label><textarea name="오류 분석-수정 코드" class="code"></textarea></div>
+
+<h3>4. Python 코드 작성 역량 진단</h3>
+<p class="desc">다음 문항을 직접 해결하고 Python 코드를 작성하시오.</p>
+<div id="codingQuestions"></div>
+</section>
+
+<section class="card">
+<h2>Ⅲ. 생성형 AI 활용 경험 및 역량 진단</h2>
+<h3>1. 생성형 AI 활용 경험</h3>
+<div class="field"><span class="question-title">① 사용해 본 생성형 AI 도구를 모두 선택하시오.</span><div class="options">
+<label class="option"><input type="checkbox" name="사용한 생성형 AI 도구" value="ChatGPT"> ChatGPT</label><label class="option"><input type="checkbox" name="사용한 생성형 AI 도구" value="Gemini"> Gemini</label><label class="option"><input type="checkbox" name="사용한 생성형 AI 도구" value="Claude"> Claude</label><label class="option"><input type="checkbox" name="사용한 생성형 AI 도구" value="Copilot"> Copilot</label><label class="option"><input type="checkbox" name="사용한 생성형 AI 도구" value="사용 경험 없음"> 사용 경험 없음</label></div><input type="text" name="사용한 생성형 AI 도구 기타" placeholder="기타 도구"></div>
+<div class="field"><span class="question-title">② 생성형 AI를 주로 어떤 목적으로 활용합니까? (복수 선택 가능)</span><div class="options">
+<label class="option"><input type="checkbox" name="AI 활용 목적" value="개념 및 이론 설명"> 개념 및 이론 설명</label><label class="option"><input type="checkbox" name="AI 활용 목적" value="과제 및 문제 해결"> 과제 및 문제 해결</label><label class="option"><input type="checkbox" name="AI 활용 목적" value="코드 작성 및 수정"> 코드 작성 및 수정</label><label class="option"><input type="checkbox" name="AI 활용 목적" value="오류 원인 분석 및 디버깅"> 오류 원인 분석 및 디버깅</label><label class="option"><input type="checkbox" name="AI 활용 목적" value="아이디어 및 정보 탐색"> 아이디어 및 정보 탐색</label><label class="option"><input type="checkbox" name="AI 활용 목적" value="사용 경험 없음"> 사용 경험 없음</label></div><input type="text" name="AI 활용 목적 기타" placeholder="기타 목적"></div>
+<div class="field"><span class="question-title">③ 생성형 AI를 활용하는 빈도는 어느 정도입니까?</span><div class="options">
+<label class="option"><input type="radio" name="AI 활용 빈도" value="사용하지 않음"> 사용하지 않음</label><label class="option"><input type="radio" name="AI 활용 빈도" value="월 1~2회"> 월 1~2회</label><label class="option"><input type="radio" name="AI 활용 빈도" value="주 1~2회"> 주 1~2회</label><label class="option"><input type="radio" name="AI 활용 빈도" value="주 3~4회"> 주 3~4회</label><label class="option"><input type="radio" name="AI 활용 빈도" value="거의 매일"> 거의 매일</label></div></div>
+<h3>2. 생성형 AI 활용 역량</h3>
+<p class="desc">자신의 수행 수준을 표시하시오. (1점: 전혀 못함 ~ 5점: 매우 잘함)</p><div id="aiScale"></div>
+<h3>3. 생성형 AI 활용 상황 진단</h3>
+<div class="field"><span class="question-title">① Python 프로그래밍 문제를 해결하는 과정에서 AI가 제시한 코드를 이해하지 못했다면 어떻게 하겠습니까?</span><div class="options">
+<label class="option"><input type="radio" name="AI 활용 상황-코드 이해" value="코드를 이해하지 못해도 그대로 사용한다."> 코드를 이해하지 못해도 그대로 사용한다.</label>
+<label class="option"><input type="radio" name="AI 활용 상황-코드 이해" value="AI에게 동일한 질문을 반복한다."> AI에게 동일한 질문을 반복한다.</label>
+<label class="option"><input type="radio" name="AI 활용 상황-코드 이해" value="코드의 각 부분을 설명해 달라고 요청한다."> 코드의 각 부분을 설명해 달라고 요청한다.</label>
+<label class="option"><input type="radio" name="AI 활용 상황-코드 이해" value="직접 실행하고 결과를 확인한 뒤 추가 질문한다."> 코드를 직접 실행하고 결과를 확인한 뒤, 이해되지 않는 부분을 추가로 질문한다.</label></div></div>
+<div class="field"><span class="question-title">② AI가 제시한 코드의 실행 결과가 예상과 다르게 나타났다면 어떻게 하겠습니까?</span><div class="options">
+<label class="option"><input type="radio" name="AI 활용 상황-예상과 다른 결과" value="코드를 그대로 제출한다."> 코드를 그대로 제출한다.</label>
+<label class="option"><input type="radio" name="AI 활용 상황-예상과 다른 결과" value="AI에게 수정 요청 후 그대로 사용한다."> AI에게 오류를 수정해 달라고 요청하고 수정된 코드를 그대로 사용한다.</label>
+<label class="option"><input type="radio" name="AI 활용 상황-예상과 다른 결과" value="오류 부분을 확인하고 원인을 질문한 뒤 직접 수정한다."> 오류가 발생한 부분을 확인하고 AI에게 원인을 질문한 뒤 직접 수정한다.</label>
+<label class="option"><input type="radio" name="AI 활용 상황-예상과 다른 결과" value="코드와 실행 결과를 비교하고 설명을 검토한 후 수정한다."> 코드와 실행 결과를 비교하고 AI의 설명이 타당한지 검토한 후 수정한다.</label></div></div>
+</section>
+
+<section class="card">
+<h2>Ⅳ. 자기주도학습 수준 및 학습 요구 진단</h2>
+<p class="desc">평소 자신의 학습 행동을 기준으로 응답하시오. (1점: 전혀 그렇지 않음 ~ 5점: 매우 그렇다)</p>
+<div id="sdlScale"></div>
+</section>
+
+<section class="card">
+<h2>Ⅴ. 학습 요구 및 지원 필요 사항</h2>
+<div class="field"><span class="question-title">① Python 프로그래밍을 학습하면서 가장 어려움을 느끼는 부분은 무엇입니까? (복수 선택 가능)</span><div class="options">
+<label class="option"><input type="checkbox" name="Python 학습 어려움" value="Python 문법 및 개념 이해"> Python 문법 및 개념 이해</label><label class="option"><input type="checkbox" name="Python 학습 어려움" value="문제 분석 및 해결 방법 구상"> 문제 분석 및 해결 방법 구상</label><label class="option"><input type="checkbox" name="Python 학습 어려움" value="코드 작성 및 구현"> 코드 작성 및 구현</label><label class="option"><input type="checkbox" name="Python 학습 어려움" value="오류 원인 파악 및 수정"> 오류 원인 파악 및 수정</label><label class="option"><input type="checkbox" name="Python 학습 어려움" value="코드 실행 결과 해석"> 코드 실행 결과 해석</label></div><input type="text" name="Python 학습 어려움 기타" placeholder="기타"></div>
+<div class="field"><span class="question-title">② 생성형 AI를 활용하는 과정에서 가장 어려움을 느끼는 부분은 무엇입니까? (복수 선택 가능)</span><div class="options">
+<label class="option"><input type="checkbox" name="AI 활용 어려움" value="AI에게 질문을 구체적으로 작성하는 방법"> AI에게 질문을 구체적으로 작성하는 방법</label><label class="option"><input type="checkbox" name="AI 활용 어려움" value="AI가 제시한 답변 및 코드 이해"> AI가 제시한 답변 및 코드 이해</label><label class="option"><input type="checkbox" name="AI 활용 어려움" value="AI 답변의 정확성 검증"> AI 답변의 정확성 검증</label><label class="option"><input type="checkbox" name="AI 활용 어려움" value="AI가 제시한 코드의 수정 및 활용"> AI가 제시한 코드의 수정 및 활용</label><label class="option"><input type="checkbox" name="AI 활용 어려움" value="AI에 지나치게 의존하지 않고 스스로 문제를 해결하는 방법"> AI에 지나치게 의존하지 않고 스스로 문제를 해결하는 방법</label><label class="option"><input type="checkbox" name="AI 활용 어려움" value="특별히 어려운 점이 없음"> 특별히 어려운 점이 없음</label></div><input type="text" name="AI 활용 어려움 기타" placeholder="기타"></div>
+<div class="field"><span class="question-title">③ Python 프로그래밍 수업에서 어떤 지원이 가장 필요하다고 생각합니까? (복수 선택 가능)</span><div class="options">
+<label class="option"><input type="checkbox" name="필요한 수업 지원" value="Python 기초 개념에 대한 추가 설명"> Python 기초 개념에 대한 추가 설명</label><label class="option"><input type="checkbox" name="필요한 수업 지원" value="수준별 개인 실습문제 제공"> 수준별 개인 실습문제 제공</label><label class="option"><input type="checkbox" name="필요한 수업 지원" value="생성형 AI 활용 방법 및 질문 작성 방법 안내"> 생성형 AI 활용 방법 및 질문 작성 방법 안내</label><label class="option"><input type="checkbox" name="필요한 수업 지원" value="AI가 생성한 코드의 이해 및 검증 방법 안내"> AI가 생성한 코드의 이해 및 검증 방법 안내</label><label class="option"><input type="checkbox" name="필요한 수업 지원" value="문제 해결 과정에 대한 교수자 피드백"> 문제 해결 과정에 대한 교수자 피드백</label><label class="option"><input type="checkbox" name="필요한 수업 지원" value="학습 계획 수립 및 학습 과정 점검 지원"> 학습 계획 수립 및 학습 과정 점검 지원</label></div><input type="text" name="필요한 수업 지원 기타" placeholder="기타"></div>
+<div class="field"><label for="goal">④ 이번 수업을 통해 달성하고 싶은 학습 목표를 자유롭게 작성하시오.</label><textarea id="goal" name="학습 목표"></textarea></div>
+<div class="field"><label for="support">⑤ Python 프로그래밍 및 생성형 AI 활용과 관련하여 추가적으로 필요한 지원이나 요청 사항이 있다면 작성하시오.</label><textarea id="support" name="추가 지원 요청"></textarea></div>
+</section>
+<div class="card">
+<h2>응답 제출 및 저장</h2>
+<p>응답을 작성한 뒤 아래 버튼을 눌러 결과 파일을 내려받으세요. 파일은 본인 기기에 저장되며, 교수자에게 전달하려면 LMS 등 교수자가 안내한 제출 경로를 이용하세요.</p>
+<p class="small">필수 응답을 지정하지 않았으므로 일부 문항만 작성해도 파일을 저장할 수 있습니다. 이름·학번·연락처 등 직접 식별 가능한 개인정보는 입력하지 않는 것을 권장합니다.</p>
+<div class="actions"><button class="primary" type="button" id="download">응답 파일(JSON) 내려받기</button><button class="secondary" type="button" id="print">인쇄 / PDF 저장</button><button class="secondary" type="reset" id="reset">전체 응답 지우기</button></div>
+<div class="result" id="result" role="status" aria-live="polite"></div>
+</div>
+</form>
+</main>
+<footer>보안 안내: 이 페이지는 외부 라이브러리, 광고, 분석 도구, 외부 API를 사용하지 않으며 응답을 네트워크로 전송하지 않습니다. 다만 웹 호스팅 제공자는 접속 시간·IP 주소 등 일반적인 서버 접속 로그를 처리할 수 있습니다.</footer>
+<script>
+const scaleItems = {
+pythonScale: ["변수와 자료형","산술 및 비교 연산자","조건문(if, elif, else)","반복문(for, while)","문자열과 리스트","함수의 정의와 호출"],
+aiScale: ["AI에게 질문이나 요청을 구체적으로 작성할 수 있다.","원하는 답변을 얻기 위해 질문을 수정하거나 추가할 수 있다.","AI가 생성한 코드의 의미를 이해할 수 있다.","AI가 생성한 코드의 실행 결과를 확인할 수 있다.","AI가 제공한 정보나 코드의 정확성을 검토할 수 있다.","AI가 제시한 코드의 오류를 확인하고 수정할 수 있다.","AI의 답변을 그대로 사용하지 않고 자신의 목적에 맞게 수정할 수 있다."],
+sdlScale: ["학습을 시작하기 전에 무엇을 공부할지 스스로 결정한다.","학습 목표를 구체적으로 설정한다.","목표를 달성하기 위한 학습 계획을 세운다.","문제를 해결하기 위해 여러 가지 방법을 시도한다.","학습 중 자신의 이해 정도를 확인한다.","학습 과정에서 어려움이 발생하면 해결 방법을 스스로 탐색한다.","학습 결과를 점검하고 목표 달성 여부를 평가한다.","학습 과정에서 부족했던 점을 파악하고 다음 학습에 반영한다."]
+};
+function addScale(id, items, prefix){
+ const root=document.getElementById(id);
+ items.forEach((item,i)=>{
+  const wrap=document.createElement('div'); wrap.className='field';
+  const label=document.createElement('div'); label.className='question-title'; label.textContent=item; wrap.appendChild(label);
+  const table=document.createElement('table'); table.className='scale';
+  const tr=document.createElement('tr');
+  for(let n=1;n<=5;n++){const th=document.createElement('th');th.textContent=n;tr.appendChild(th)}
+  const head=document.createElement('thead');head.appendChild(tr);table.appendChild(head);
+  const row=document.createElement('tr');
+  for(let n=1;n<=5;n++){const td=document.createElement('td');const lab=document.createElement('label');const inp=document.createElement('input');inp.type='radio';inp.name=prefix+'-'+(i+1);inp.value=String(n);inp.setAttribute('aria-label',item+' '+n+'점');lab.appendChild(inp);td.appendChild(lab);row.appendChild(td)}
+  const body=document.createElement('tbody');body.appendChild(row);table.appendChild(body);wrap.appendChild(table);root.appendChild(wrap);
+ });
+}
+addScale('pythonScale',scaleItems.pythonScale,'Python 이해도');
+addScale('aiScale',scaleItems.aiScale,'AI 활용 역량');
+addScale('sdlScale',scaleItems.sdlScale,'자기주도학습');
+const coding=[
+["① 변수와 자료형 활용","두 개의 정수를 변수에 저장하고, 두 수의 합과 곱을 출력하는 코드를 작성하시오."],
+["② 연산자 활용","정수 하나를 입력받아 해당 수가 짝수인지 홀수인지 판단하는 코드를 작성하시오."],
+["③ 조건문 활용","사용자로부터 점수를 입력받아 90점 이상은 A, 80점 이상 90점 미만은 B, 70점 이상 80점 미만은 C, 70점 미만은 F를 출력하는 코드를 작성하시오."],
+["④ 조건문을 활용한 문제 해결","사용자로부터 두 개의 정수를 입력받아 더 큰 수를 출력하시오. 두 수가 같으면 '두 수는 같습니다.'를 출력하시오."],
+["⑤ 반복문 활용","반복문을 사용하여 1부터 10까지의 정수를 출력하는 코드를 작성하시오."],
+["⑥ 반복문과 조건문 결합","1부터 20까지의 정수 중 3의 배수만 출력하는 코드를 작성하시오."],
+["⑦ 반복문을 활용한 누적 계산","사용자로부터 정수 하나를 입력받아 1부터 입력받은 수까지의 합을 계산하여 출력하는 코드를 작성하시오."],
+["⑧ 조건문과 반복문을 활용한 종합 문제","사용자로부터 정수를 입력받아 1부터 해당 정수까지의 숫자 중 짝수의 개수를 출력하는 코드를 작성하시오."]
+];
+const cq=document.getElementById('codingQuestions');
+coding.forEach((item,i)=>{const d=document.createElement('div');d.className='field';const l=document.createElement('label');l.textContent=item[0];d.appendChild(l);const p=document.createElement('p');p.textContent=item[1];d.appendChild(p);const ta=document.createElement('textarea');ta.name='코드 작성-'+(i+1);ta.className='code';ta.setAttribute('aria-label',item[0]+' 답안');ta.placeholder='Python 코드를 여기에 작성하세요.';d.appendChild(ta);cq.appendChild(d)});
+const form=document.getElementById('diagnostic');
+function getData(){
+ const data={title:'학습자 사전 역량 진단 응답',createdAt:new Date().toISOString(),notice:'응답은 브라우저에서 파일로 생성되었으며 이 웹페이지는 응답을 서버로 전송하지 않습니다.',responses:{}};
+ const names=[...new Set([...form.querySelectorAll('[name]')].map(x=>x.name))];
+ for(const name of names){
+  const els=[...form.querySelectorAll('[name="'+CSS.escape(name)+'"]')];
+  if(!els.length) continue;
+  if(els[0].type==='radio'){const v=els.find(x=>x.checked);data.responses[name]=v?v.value:''}
+  else if(els[0].type==='checkbox'){data.responses[name]=els.filter(x=>x.checked).map(x=>x.value)}
+  else if(els.length===1){data.responses[name]=els[0].value}
+  else {data.responses[name]=els.map(x=>x.value)}
+ }
+ return data;
+}
+function updateProgress(){
+ const controls=[...form.querySelectorAll('input,textarea,select')].filter(x=>x.type!=='button'&&x.type!=='reset');
+ const groups=new Map();
+ controls.forEach(x=>{if(!groups.has(x.name))groups.set(x.name,[]);groups.get(x.name).push(x)});
+ let answered=0;
+ groups.forEach(els=>{if(els[0].type==='radio'||els[0].type==='checkbox'){if(els.some(x=>x.checked))answered++}else if(els.some(x=>x.value.trim()!==''))answered++});
+ const total=groups.size;document.getElementById('progress').value=total?answered/total*100:0;document.getElementById('progressText').textContent=answered+' / '+total+'개 항목 응답';
+}
+form.addEventListener('input',updateProgress);form.addEventListener('change',updateProgress);
+document.getElementById('download').addEventListener('click',()=>{
+ const data=getData();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='사전역량진단_응답.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const box=document.getElementById('result');box.style.display='block';box.textContent='응답 파일이 이 기기에 다운로드되도록 요청했습니다. 교수자에게 제출하려면 안내된 제출 경로를 이용하세요.';
+});
+document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('reset').addEventListener('click',()=>{setTimeout(()=>{updateProgress();document.getElementById('result').style.display='none'},0)});
+updateProgress();
+</script>
+</body>
+</html>
